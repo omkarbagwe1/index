@@ -1,1 +1,824 @@
-file:///C:/Users/omkar/Downloads/trading-psychology-landing_2.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Psychology — 1-on-1 Sessions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --fg: #f0ede6;
+    --accent: #c8a96e;
+    --accent-dark: #a8893e;
+    --muted: #555;
+    --muted-light: #888;
+    --card: #0f0f0f;
+    --border: #1e1e1e;
+    --border-accent: #2a2418;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: #d4b87a; }
+
+  /* HERO */
+  .hero {
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 8vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .line2 { display: block; color: var(--muted-light); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #999;
+    max-width: 500px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  .body-text {
+    font-size: 16px;
+    color: #999;
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .body-text strong { color: var(--fg); font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3.5vw, 26px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--fg);
+    border-left: 3px solid var(--accent);
+    padding: 20px 0 20px 28px;
+    margin: 40px 0;
+  }
+
+  /* SEBI BOX */
+  .highlight-box {
+    background: var(--card);
+    border: 1px solid var(--border-accent);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    border-radius: 4px;
+    margin: 32px 0;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.8;
+  }
+
+  .highlight-box strong { color: var(--accent); font-weight: 500; }
+
+  /* PROBLEM GRID */
+  .problems {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .problem-item {
+    background: var(--card);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 20px;
+    transition: background 0.2s;
+  }
+
+  .problem-item:hover { background: #131313; }
+
+  .problem-dash {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  .problem-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 6px;
+  }
+
+  .problem-desc {
+    font-size: 13px;
+    color: var(--muted-light);
+    line-height: 1.6;
+  }
+
+  /* SESSIONS */
+  .sessions-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .session-item {
+    background: var(--card);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .session-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .session-title {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .session-desc {
+    font-size: 13px;
+    color: var(--muted-light);
+    line-height: 1.6;
+  }
+
+  /* PRICING */
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .price-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .price-unit {
+    font-size: 18px;
+    color: var(--muted-light);
+  }
+
+  .price-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  /* HOW IT WORKS */
+  .how-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .how-step {
+    background: #0a0a0a;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .how-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .how-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .how-desc {
+    font-size: 13px;
+    color: var(--muted-light);
+    line-height: 1.55;
+  }
+
+  /* FEATURES LIST */
+  .features {
+    list-style: none;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .features li {
+    font-size: 14px;
+    color: #ccc;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* CTA BUTTON */
+  .cta-button {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cta-button:hover { background: #d4b87a; }
+  .cta-button:active { transform: scale(0.99); }
+
+  /* RETURN NOTE */
+  .return-note {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .return-arrow {
+    font-size: 18px;
+    color: var(--accent);
+    min-width: 20px;
+    margin-top: 2px;
+  }
+
+  .return-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .return-desc {
+    font-size: 13px;
+    color: var(--muted-light);
+    line-height: 1.6;
+  }
+
+  /* NOT FOR */
+  .not-for {
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-top: 16px;
+  }
+
+  .not-for-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .not-for ul { list-style: none; }
+
+  .not-for li {
+    font-size: 13px;
+    color: #444;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .not-for li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: #333;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* FADE IN ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.35s; }
+  .fade-up:nth-child(4) { animation-delay: 0.5s; }
+
+  /* DIVIDER LINE */
+  .rule {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .stat { padding: 18px 12px; }
+    .stat-number { font-size: 24px; }
+    .pricing-card { padding: 28px 20px; }
+    .price-amount { font-size: 52px; }
+    .session-item { grid-template-columns: 1fr; gap: 4px; }
+    .session-label { margin-top: 0; }
+    h1 { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">System Trader</div>
+    <a href="#book" class="nav-cta">Book a Session</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow fade-up">Trading Psychology &nbsp;·&nbsp; Nifty 50 &nbsp;·&nbsp; 5 Years Profitable</div>
+    <h1 class="fade-up">
+      Your strategy<br>
+      is not the<br>
+      <span class="accent">problem.</span>
+    </h1>
+    <p class="hero-sub fade-up">
+      I've been a consistently profitable Nifty 50 trader for 5 years. The edge I have is not a secret strategy. It's how I think when real money is on the line. That's what I teach.
+    </p>
+    <div class="stats-row fade-up">
+      <div class="stat">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">Years consistently profitable</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">45L</span>
+        <span class="stat-label">Current trading account size</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">Top 1%</span>
+        <span class="stat-label">Per SEBI data</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE REAL PROBLEM -->
+<section>
+  <div class="container">
+    <div class="section-tag">The real problem</div>
+
+    <div class="pull-quote">
+      "You already know enough to be profitable. The market is not the problem. You are."
+    </div>
+
+    <p class="body-text">
+      SEBI data shows <strong>1.5 crore active derivatives traders</strong> in India. Only <strong>~2 lakh are profitable.</strong> They are not profitable because they have a better strategy. Everyone has access to the same charts, the same Nifty 50, the same options chain.
+    </p>
+
+    <p class="body-text">
+      The difference is entirely psychological. How you behave when you're down 30k on a trade. Whether you follow your rules when your gut says otherwise. Whether you overtrade after a loss to recover. <strong>That's where the money is lost.</strong>
+    </p>
+
+    <div class="highlight-box">
+      <p>Out of <strong>1.5 crore active derivatives traders</strong> in India, only <strong>~2 lakh are genuinely profitable</strong> — that's less than 2%. The instrument is the same. The charts are the same. The only variable is the person pressing the button.</p>
+    </div>
+
+    <div class="problems">
+      <div class="problem-item">
+        <div class="problem-dash">—</div>
+        <div>
+          <div class="problem-title">You break your own rules mid-trade</div>
+          <div class="problem-desc">You had a system. You knew the exit. But you held. Or you exited early. And you knew it was wrong while doing it.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-dash">—</div>
+        <div>
+          <div class="problem-title">You revenge trade after a loss</div>
+          <div class="problem-desc">One bad trade becomes three. You're not trading the market anymore. You're trading your emotions.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-dash">—</div>
+        <div>
+          <div class="problem-title">You overtrade on good days</div>
+          <div class="problem-desc">You made 8k. Then gave back 12k trying to make it 20k. The market didn't take your money. You gave it.</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-dash">—</div>
+        <div>
+          <div class="problem-title">You can't hold a winner</div>
+          <div class="problem-desc">You book profit at 30% because it feels good. Then watch it go to 200%. This happens every time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I TEACH -->
+<section>
+  <div class="container">
+    <div class="section-tag">What I actually teach</div>
+
+    <h2>Not strategy.<br>Not signals.<br>Behaviour.</h2>
+
+    <p class="body-text">
+      I will not give you my strategy. I will not give you signals. I will not tell you what to buy or sell. <strong>None of that will make you profitable long term.</strong>
+    </p>
+
+    <p class="body-text">
+      What I will do is sit with you one on one, go through your real trades, and show you exactly where your thinking broke down — and how to fix it permanently.
+    </p>
+
+    <div class="sessions-grid">
+      <div class="session-item">
+        <div class="session-label">Session 1</div>
+        <div>
+          <div class="session-title">Why you actually lose money</div>
+          <div class="session-desc">A brutally honest audit of your trading behaviour. We go through your last 20 trades together and find the real pattern.</div>
+        </div>
+      </div>
+      <div class="session-item">
+        <div class="session-label">Session 2</div>
+        <div>
+          <div class="session-title">Building a rule-based mindset</div>
+          <div class="session-desc">How to define rules so clearly that there is zero room for in-trade decision making. Emotion cannot enter what is already decided.</div>
+        </div>
+      </div>
+      <div class="session-item">
+        <div class="session-label">Session 3</div>
+        <div>
+          <div class="session-title">Execution under pressure</div>
+          <div class="session-desc">We talk through what happens in your head in real market situations. Why you freeze. Why you override. How to stop.</div>
+        </div>
+      </div>
+      <div class="session-item">
+        <div class="session-label">Session 4+</div>
+        <div>
+          <div class="session-title">Your ongoing doubt sessions</div>
+          <div class="session-desc">Come back whenever you need. A bad week, a pattern you can't break, a decision you keep second-guessing. Book a session and we work through it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / BOOK -->
+<section id="book">
+  <div class="container">
+    <div class="section-tag">Work with me</div>
+
+    <div class="pricing-card">
+      <div class="price-display">
+        <div class="price-amount">₹1,000</div>
+        <div class="price-unit">/ session</div>
+      </div>
+      <div class="price-desc">1 hour &nbsp;·&nbsp; completely one on one &nbsp;·&nbsp; no group, no batch, no waiting</div>
+
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-num">01</div>
+          <div>
+            <div class="how-title">Book a session</div>
+            <div class="how-desc">Pay ₹1,000. Pick a time slot that works for you. You get a confirmation with the meeting link.</div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">02</div>
+          <div>
+            <div class="how-title">Come prepared</div>
+            <div class="how-desc">Bring your last 10–20 trades. Your trade log, screenshots, whatever you have. The more honest you are, the more useful the session.</div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">03</div>
+          <div>
+            <div class="how-title">One hour, no filter</div>
+            <div class="how-desc">We go through your trades, your thinking, your patterns. I tell you exactly what I see. No sugarcoating.</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="features">
+        <li>Completely one on one — just you and me</li>
+        <li>No fixed curriculum — we work on your specific problem</li>
+        <li>Bring any doubt, any trade, any pattern you can't figure out</li>
+        <li>Book one session or come back as many times as you need</li>
+        <li>No signals, no strategy handouts, no shortcuts</li>
+      </ul>
+
+      <a href="https://rzp.io/rzp/n4ghKhG" target="_blank" class="cta-button">Book your session →</a>
+
+      <div class="return-note">
+        <div class="return-arrow">↩</div>
+        <div>
+          <div class="return-title">Need another session? Just come back.</div>
+          <div class="return-desc">No package to buy. No commitment. If one session solved your problem, great. If you want to go deeper, book another at the same ₹1,000. You only pay for what you need.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="not-for">
+      <div class="not-for-label">This is not for you if</div>
+      <ul>
+        <li>You want someone to tell you what to buy or sell</li>
+        <li>You are looking for a shortcut or a holy grail strategy</li>
+        <li>You are not willing to look honestly at your own mistakes</li>
+        <li>You have less than 6 months of live trading experience</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">System Trader</div>
+    <p class="footer-note">This is education, not financial advice. Trading involves substantial risk of loss. Past performance does not guarantee future results.</p>
+  </div>
+</footer>
+
+</body>
+</html>
